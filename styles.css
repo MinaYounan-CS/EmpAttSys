@@ -1,0 +1,403 @@
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --secondary: #64748b;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --radius: 10px;
+  --shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+html[dir="rtl"] body { font-family: 'Segoe UI', 'Tahoma', 'Arial', sans-serif; }
+
+/* Language Switcher */
+.lang-switcher {
+  position: fixed; top: 12px; right: 12px; z-index: 1000;
+  display: flex; gap: 4px; background: var(--card);
+  padding: 4px; border-radius: 8px; box-shadow: var(--shadow);
+}
+html[dir="rtl"] .lang-switcher { right: auto; left: 12px; }
+
+.lang-btn {
+  border: none; background: transparent; padding: 6px 10px;
+  border-radius: 6px; cursor: pointer; font-weight: 600;
+  font-size: 13px; color: var(--text-muted); transition: all 0.2s;
+}
+.lang-btn:hover { background: var(--bg); }
+.lang-btn.active { background: var(--primary); color: white; }
+
+/* Screens */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: flex; }
+
+/* LOGIN */
+#login-screen {
+  justify-content: center; align-items: center;
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%);
+  padding: 20px; padding-bottom: 120px;
+}
+
+.login-card {
+  background: var(--card); padding: 40px 36px;
+  border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  width: 100%; max-width: 420px; text-align: center;
+}
+
+.logo-area { margin-bottom: 20px; }
+.logo-area h1 { font-size: 1.5rem; color: var(--primary); margin-top: 8px; }
+.login-card h2 { margin-bottom: 24px; font-size: 1.4rem; }
+
+.form-group { text-align: left; margin-bottom: 16px; }
+html[dir="rtl"] .form-group { text-align: right; }
+
+.form-group label {
+  display: block; font-size: 0.9rem; font-weight: 500;
+  margin-bottom: 6px; color: var(--text-muted);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 1rem; transition: border 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none; border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 12px 20px; border: none; border-radius: 8px;
+  font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+}
+.btn-primary {
+  background: var(--primary); color: white;
+  width: 100%; margin-top: 8px;
+}
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-outline {
+  background: transparent; border: 1px solid var(--border); color: var(--text);
+}
+.btn-outline:hover { background: var(--bg); }
+.btn-success { background: var(--success); color: white; }
+.btn-success:hover { background: #15803d; }
+.btn-danger { background: var(--danger); color: white; }
+.btn-sm { padding: 8px 14px; font-size: 0.875rem; }
+
+/* ===== Home button ===== */
+.btn-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #2563eb;
+  color: #fff;
+  padding: 9px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(37,99,235,0.35);
+  transition: all 0.2s;
+}
+.btn-home:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(37,99,235,0.45);
+}
+.btn-home svg { flex-shrink: 0; }
+
+/* ===== Logout button — clear & visible ===== */
+.btn-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #dc2626;
+  color: #fff;
+  padding: 9px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(220,38,38,0.35);
+  transition: all 0.2s;
+}
+.btn-logout:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(220,38,38,0.45);
+}
+.btn-logout svg { flex-shrink: 0; }
+
+/* Sidebar Logout (optional) */
+.sidebar .nav-logout {
+  margin-top: 16px;
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+.sidebar .nav-logout:hover { background: #fecaca; }
+
+.hint { margin-top: 16px; font-size: 0.8rem; color: var(--text-muted); }
+
+/* APP LAYOUT */
+#app-screen { flex-direction: column; }
+
+.app-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 24px; background: var(--card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  position: sticky; top: 0; z-index: 100;
+}
+.header-left {
+  display: flex; align-items: center; gap: 12px;
+  font-weight: 700; font-size: 1.1rem; color: var(--primary);
+}
+.header-right { display: flex; align-items: center; gap: 12px; }
+#user-info { font-size: 0.9rem; color: var(--text-muted); }
+
+#app-screen.active {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: auto 1fr auto;
+}
+.app-header { grid-column: 1 / -1; }
+
+.sidebar {
+  background: var(--card); border-right: 1px solid var(--border);
+  padding: 20px 12px; min-height: calc(100vh - 65px);
+}
+html[dir="rtl"] .sidebar { border-right: none; border-left: 1px solid var(--border); }
+
+.sidebar .nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border-radius: 8px; cursor: pointer;
+  color: var(--text); font-weight: 500; margin-bottom: 4px;
+  transition: all 0.15s; border: none; background: none;
+  width: 100%; text-align: left; font-size: 0.95rem;
+}
+html[dir="rtl"] .sidebar .nav-item { text-align: right; }
+.sidebar .nav-item:hover { background: var(--bg); }
+.sidebar .nav-item.active { background: #dbeafe; color: var(--primary); }
+
+.content { padding: 24px; overflow-y: auto; }
+
+/* Cards */
+.card {
+  background: var(--card); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 24px; margin-bottom: 20px;
+}
+.card h2, .card h3 { margin-bottom: 16px; color: var(--text); }
+
+.card-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 16px; flex-wrap: wrap; gap: 12px;
+}
+
+/* Tables */
+.table-wrapper { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+html[dir="rtl"] th, html[dir="rtl"] td { text-align: right; }
+th { background: #f8fafc; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+tr:hover td { background: #f8fafc; }
+
+/* Forms in content */
+.form-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px; margin-bottom: 16px;
+}
+.upload-zone {
+  border: 2px dashed var(--border); border-radius: var(--radius);
+  padding: 32px; text-align: center; cursor: pointer;
+  transition: all 0.2s; background: #fafafa;
+}
+.upload-zone:hover, .upload-zone.dragover {
+  border-color: var(--primary); background: #eff6ff;
+}
+.upload-zone input[type="file"] { display: none; }
+.preview-logo { max-height: 80px; margin: 12px 0; border-radius: 8px; }
+
+/* Status badges */
+.badge {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  font-size: 0.75rem; font-weight: 600;
+}
+.badge-yes { background: #dcfce7; color: #166534; }
+.badge-no { background: #f1f5f9; color: #64748b; }
+.badge-sick { background: #fee2e2; color: #991b1b; }
+.badge-vacation { background: #fef3c7; color: #92400e; }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: #0f172a; color: white; padding: 14px 24px;
+  border-radius: 10px; font-weight: 500; z-index: 2000;
+  opacity: 0; transition: all 0.3s; max-width: 90%; text-align: center;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.toast.success { background: var(--success); }
+.toast.error { background: var(--danger); }
+
+/* Filters */
+.filters {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  margin-bottom: 20px; align-items: flex-end;
+}
+.filters .form-group { margin-bottom: 0; min-width: 140px; }
+
+/* Empty state */
+.empty-state { text-align: center; padding: 48px 20px; color: var(--text-muted); }
+.empty-state p { margin-bottom: 16px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  #app-screen.active { grid-template-columns: 1fr; }
+  .sidebar {
+    display: none; position: fixed; top: 65px; left: 0; right: 0;
+    z-index: 90; min-height: auto; border-bottom: 1px solid var(--border);
+  }
+  .sidebar.open { display: block; }
+  .content { padding: 16px; }
+  .app-header { padding: 10px 16px; }
+  .header-right { gap: 8px; }
+  #user-info { display: none; }
+  .btn-home span, .btn-logout span { display: none; }
+  .btn-home, .btn-logout { padding: 9px 10px; }
+}
+
+/* Stats cards */
+.stats-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px; margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--card); border-radius: var(--radius);
+  padding: 18px; box-shadow: var(--shadow); text-align: center;
+}
+.stat-card .value { font-size: 1.8rem; font-weight: 700; color: var(--primary); }
+.stat-card .label { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; }
+
+/* ============================================================
+   Developer credit + IntelSoft Programming Company Logo
+   ============================================================ */
+.dev-credit {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 14px 24px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  border-top: 3px solid #38bdf8;
+  z-index: 500;
+  flex-wrap: wrap;
+}
+
+.intelsoft-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 14px 4px 4px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(56,189,248,0.35);
+}
+
+.intelsoft-svg { width: 46px; height: 36px; flex-shrink: 0; }
+
+.intelsoft-text { text-align: left; line-height: 1.1; }
+html[dir="rtl"] .intelsoft-text { text-align: right; }
+
+.intelsoft-name {
+  font-size: 1.15rem; font-weight: 800;
+  color: #1e3a8a; letter-spacing: 0.5px;
+}
+.intelsoft-name span { color: #0ea5e9; }
+
+.intelsoft-tag {
+  font-size: 0.55rem; font-weight: 600;
+  color: #64748b; letter-spacing: 0.6px; margin-top: 2px;
+}
+
+.dev-credit-text { line-height: 1.5; color: #cbd5e1; }
+.dev-credit-text strong { color: #fff; font-size: 0.85rem; }
+.dev-credit-text span   { color: #94a3b8; }
+
+html[dir="rtl"] .dev-credit { direction: rtl; }
+
+/* ===== App footer ===== */
+.app-footer {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+  flex-wrap: wrap;
+}
+.footer-svg { height: 26px; width: auto; }
+.app-footer strong { color: var(--primary); }
+
+/* ============================================================
+   Review fixes (v2)
+   ============================================================ */
+/* The fixed language switcher used to sit on top of the Home/Logout buttons */
+#app-screen .app-header { padding-inline-end: 150px; }
+.header-left { min-width: 0; }
+#header-company { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Inputs placed directly inside .form-row (Google Sheets URL) had no styling */
+.form-row > input {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 1rem;
+}
+.form-row > input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+.form-row .btn-primary { margin-top: 0; width: auto; }
+.upload-zone p { margin: 0; }
+.form-group small.hint { display: block; margin-top: 4px; }
+.filters .btn-primary, .filters .btn-outline { margin-top: 0; width: auto; }
+
+/* Real IntelSoft logo */
+.intelsoft-img { height: 52px; width: auto; display: block; border-radius: 6px; }
+.footer-img { height: 30px; width: auto; border-radius: 4px; background: #fff; }
+.intelsoft-brand { padding: 4px; }
+
+/* Mobile menu button (hidden on desktop) */
+.btn-menu {
+  display: none; border: 1px solid var(--border); background: var(--card); color: var(--text);
+  border-radius: 8px; font-size: 1.2rem; line-height: 1; padding: 6px 10px; cursor: pointer;
+}
+.btn-menu:hover { background: var(--bg); }
+
+@media (max-width: 768px) {
+  .btn-menu { display: inline-flex; }
+  #app-screen .app-header { padding-inline-end: 140px; }
+  .sidebar { box-shadow: var(--shadow); }
+}
